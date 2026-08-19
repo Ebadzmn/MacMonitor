@@ -1,0 +1,2 @@
+Target dependency graph (1 target)
+Target 'MacMonitor' in project 'MacMonitor' (no dependencies)

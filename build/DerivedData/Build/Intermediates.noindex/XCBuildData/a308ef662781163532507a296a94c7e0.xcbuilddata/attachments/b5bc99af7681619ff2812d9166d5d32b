@@ -1,0 +1,131 @@
+{
+  "" : {
+    "const-values" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary.swiftconstvalues",
+    "dependencies" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary.d",
+    "diagnostics" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary.dia",
+    "emit-module-dependencies" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary-emit-module.dia",
+    "pch" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary.swiftdeps"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/ContentView.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ContentView.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/MacMonitorApp.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitorApp.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitorApp.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitorApp.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Models/SystemStats.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/SystemStats.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/SystemStats.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/SystemStats.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Services/BatteryMonitor.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/BatteryMonitor.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/BatteryMonitor.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/BatteryMonitor.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Services/CPUMonitor.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CPUMonitor.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CPUMonitor.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CPUMonitor.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Services/CacheCleanerService.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CacheCleanerService.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CacheCleanerService.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CacheCleanerService.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Services/ClipboardMonitor.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ClipboardMonitor.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ClipboardMonitor.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ClipboardMonitor.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Services/MemoryMonitor.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MemoryMonitor.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MemoryMonitor.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MemoryMonitor.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Services/NetworkMonitor.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/NetworkMonitor.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/NetworkMonitor.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/NetworkMonitor.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Services/ProcessMonitor.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ProcessMonitor.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ProcessMonitor.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ProcessMonitor.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Services/StorageMonitor.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/StorageMonitor.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/StorageMonitor.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/StorageMonitor.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/ViewModels/MonitorViewModel.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MonitorViewModel.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MonitorViewModel.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MonitorViewModel.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/CPUHistoryGraphView.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CPUHistoryGraphView.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CPUHistoryGraphView.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CPUHistoryGraphView.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/CacheCleanerView.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CacheCleanerView.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CacheCleanerView.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CacheCleanerView.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/CircularProgressView.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CircularProgressView.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CircularProgressView.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/CircularProgressView.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/ClipboardHistoryView.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ClipboardHistoryView.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ClipboardHistoryView.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ClipboardHistoryView.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/GradientProgressBar.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/GradientProgressBar.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/GradientProgressBar.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/GradientProgressBar.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/MenuBarView.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MenuBarView.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MenuBarView.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MenuBarView.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/NetworkSpeedGraphView.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/NetworkSpeedGraphView.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/NetworkSpeedGraphView.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/NetworkSpeedGraphView.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/ProcessManagerView.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ProcessManagerView.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ProcessManagerView.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/ProcessManagerView.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/SettingsView.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/SettingsView.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/SettingsView.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/SettingsView.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/StatRow.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/StatRow.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/StatRow.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/StatRow.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/SystemStatCard.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/SystemStatCard.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/SystemStatCard.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/SystemStatCard.o"
+  },
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/GeneratedAssetSymbols.o"
+  }
+}

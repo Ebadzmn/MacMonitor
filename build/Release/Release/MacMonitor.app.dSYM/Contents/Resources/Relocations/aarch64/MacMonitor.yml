@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/Release/Release/MacMonitor.app/Contents/MacOS/MacMonitor'
+relocations:     []
+...

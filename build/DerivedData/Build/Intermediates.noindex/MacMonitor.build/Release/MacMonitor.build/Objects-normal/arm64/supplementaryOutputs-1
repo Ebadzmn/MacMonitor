@@ -1,0 +1,12 @@
+{
+  "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Models/SystemStats.swift" : {
+    "abi-baseline-json" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor.abi.json",
+    "const-values" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary.swiftconstvalues",
+    "dependencies" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary.d",
+    "diagnostics" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-primary.dia",
+    "objc-header" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor-Swift.h",
+    "swiftdoc" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor.swiftdoc",
+    "swiftmodule" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor.swiftmodule",
+    "swiftsourceinfo" : "/Users/macbook/Desktop/swiftmyapp/MacMonitor/build/DerivedData/Build/Intermediates.noindex/MacMonitor.build/Release/MacMonitor.build/Objects-normal/arm64/MacMonitor.swiftsourceinfo"
+  }
+}

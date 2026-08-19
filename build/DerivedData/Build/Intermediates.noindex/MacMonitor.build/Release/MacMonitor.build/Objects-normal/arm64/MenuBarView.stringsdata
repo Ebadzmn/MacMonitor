@@ -1,0 +1,200 @@
+{
+  "source": "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/MenuBarView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Mac Monitor",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 95
+        }
+      },
+      {
+        "comment": "",
+        "key": "System Overview",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 98
+        }
+      },
+      {
+        "comment": "",
+        "key": "of %@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 233
+        }
+      },
+      {
+        "comment": "",
+        "key": "TOP CONSUMER",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 243
+        }
+      },
+      {
+        "comment": "",
+        "key": "Download",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 316
+        }
+      },
+      {
+        "comment": "",
+        "key": "Upload",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 345
+        }
+      },
+      {
+        "comment": "",
+        "key": "Download",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 373
+        }
+      },
+      {
+        "comment": "",
+        "key": "Upload",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 381
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cleaning system cache...",
+        "location": {
+          "startingColumn": 62,
+          "startingLine": 435
+        }
+      },
+      {
+        "comment": "",
+        "key": "Reclaim disk space from logs & caches",
+        "location": {
+          "startingColumn": 91,
+          "startingLine": 435
+        }
+      },
+      {
+        "comment": "",
+        "key": "Clean Junk",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 445
+        }
+      },
+      {
+        "comment": "",
+        "key": "No clips recorded yet. Copy text to see it here.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 497
+        }
+      },
+      {
+        "comment": "",
+        "key": "Copy",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 483
+        }
+      },
+      {
+        "comment": "",
+        "key": "AC",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 537
+        }
+      },
+      {
+        "comment": "",
+        "key": "Power",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 541
+        }
+      },
+      {
+        "comment": "",
+        "key": "Charging",
+        "location": {
+          "startingColumn": 67,
+          "startingLine": 533
+        }
+      },
+      {
+        "comment": "",
+        "key": "Battery",
+        "location": {
+          "startingColumn": 80,
+          "startingLine": 533
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uptime",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 569
+        }
+      },
+      {
+        "comment": "",
+        "key": "Health",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 590
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cycles",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 615
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 618
+        }
+      },
+      {
+        "comment": "",
+        "key": "v1.0",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 681
+        }
+      },
+      {
+        "comment": "",
+        "key": "Updated %@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 674
+        }
+      },
+      {
+        "comment": "",
+        "key": "Quit",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 691
+        }
+      }
+    ]
+  },
+  "version": 1
+}

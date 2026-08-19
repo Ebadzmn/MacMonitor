@@ -1,0 +1,16 @@
+{
+  "source": "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/SystemStatCard.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%@, %@, %@",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 82
+        }
+      }
+    ]
+  },
+  "version": 1
+}

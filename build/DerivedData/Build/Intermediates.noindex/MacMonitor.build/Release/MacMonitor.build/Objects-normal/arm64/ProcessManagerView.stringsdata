@@ -1,0 +1,144 @@
+{
+  "source": "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/ProcessManagerView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Activity Monitor",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 180
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld Apps",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 191
+        }
+      },
+      {
+        "comment": "",
+        "key": "·",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 195
+        }
+      },
+      {
+        "comment": "",
+        "key": "Accessibility Required",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 256
+        }
+      },
+      {
+        "comment": "",
+        "key": "Enable to manage running applications",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 259
+        }
+      },
+      {
+        "comment": "",
+        "key": "Enable",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 269
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search apps...",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 311
+        }
+      },
+      {
+        "comment": "",
+        "key": "SORT BY",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 339
+        }
+      },
+      {
+        "comment": "",
+        "key": "PID %d",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 456
+        }
+      },
+      {
+        "comment": "",
+        "key": "System",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 510
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld of %lld apps",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 557
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sorted by %@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 550
+        }
+      },
+      {
+        "comment": "",
+        "key": "This will terminate the application and you may lose unsaved changes.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 626
+        }
+      },
+      {
+        "comment": "",
+        "key": "Quit %@?",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 621
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 643
+        }
+      },
+      {
+        "comment": "",
+        "key": "Quit",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 670
+        }
+      },
+      {
+        "comment": "",
+        "key": "Force Quit",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 702
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,24 @@
+{
+  "source": "/Users/macbook/Desktop/swiftmyapp/MacMonitor/MacMonitor/Views/CircularProgressView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%lld percent",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 65
+        }
+      },
+      {
+        "comment": "",
+        "key": "%",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 59
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,166 @@
+//
+//  SystemStats.swift
+//  MacMonitor
+//
+
+import Foundation
+
+public struct CPUStats: Sendable {
+    public let usagePercentage: Double
+    public let coreCount: Int
+    
+    public init(usagePercentage: Double = 0.0, coreCount: Int = ProcessInfo.processInfo.processorCount) {
+        self.usagePercentage = usagePercentage
+        self.coreCount = coreCount
+    }
+}
+
+public struct MemoryStats: Sendable {
+    public let usedBytes: UInt64
+    public let totalBytes: UInt64
+    public let freeBytes: UInt64
+    public let usagePercentage: Double
+    
+    public init(usedBytes: UInt64 = 0, totalBytes: UInt64 = 0, freeBytes: UInt64 = 0, usagePercentage: Double = 0.0) {
+        self.usedBytes = usedBytes
+        self.totalBytes = totalBytes
+        self.freeBytes = freeBytes
+        self.usagePercentage = usagePercentage
+    }
+    
+    public var formattedUsed: String {
+        ByteCountFormatter.string(fromByteCount: Int64(usedBytes), countStyle: .memory)
+    }
+    
+    public var formattedTotal: String {
+        ByteCountFormatter.string(fromByteCount: Int64(totalBytes), countStyle: .memory)
+    }
+    
+    public var formattedFree: String {
+        ByteCountFormatter.string(fromByteCount: Int64(freeBytes), countStyle: .memory)
+    }
+}
+
+public struct StorageStats: Sendable {
+    public let usedBytes: Int64
+    public let totalBytes: Int64
+    public let freeBytes: Int64
+    public let usagePercentage: Double
+    
+    public init(usedBytes: Int64 = 0, totalBytes: Int64 = 0, freeBytes: Int64 = 0, usagePercentage: Double = 0.0) {
+        self.usedBytes = usedBytes
+        self.totalBytes = totalBytes
+        self.freeBytes = freeBytes
+        self.usagePercentage = usagePercentage
+    }
+    
+    public var formattedUsed: String {
+        ByteCountFormatter.string(fromByteCount: usedBytes, countStyle: .file)
+    }
+    
+    public var formattedTotal: String {
+        ByteCountFormatter.string(fromByteCount: totalBytes, countStyle: .file)
+    }
+    
+    public var formattedFree: String {
+        ByteCountFormatter.string(fromByteCount: freeBytes, countStyle: .file)
+    }
+}
+
+public struct NetworkStats: Sendable {
+    public let uploadBytesPerSecond: Double
+    public let downloadBytesPerSecond: Double
+    
+    public init(uploadBytesPerSecond: Double = 0.0, downloadBytesPerSecond: Double = 0.0) {
+        self.uploadBytesPerSecond = uploadBytesPerSecond
+        self.downloadBytesPerSecond = downloadBytesPerSecond
+    }
+    
+    public var formattedUpload: String {
+        formatSpeed(uploadBytesPerSecond)
+    }
+    
+    public var formattedDownload: String {
+        formatSpeed(downloadBytesPerSecond)
+    }
+    
+    private func formatSpeed(_ bytesPerSec: Double) -> String {
+        if bytesPerSec >= 1_000_000_000 {
+            return String(format: "%.1f GB/s", bytesPerSec / 1_000_000_000)
+        } else if bytesPerSec >= 1_000_000 {
+            return String(format: "%.1f MB/s", bytesPerSec / 1_000_000)
+        } else if bytesPerSec >= 1_000 {
+            return String(format: "%.0f KB/s", bytesPerSec / 1_000)
+        } else {
+            return String(format: "%.0f B/s", bytesPerSec)
+        }
+    }
+}
+
+public struct BatteryStats: Sendable {
+    public let isPresent: Bool
+    public let percentage: Double
+    public let isCharging: Bool
+    public let cycleCount: Int?
+    public let healthPercentage: Double?
+    public let condition: String?
+    
+    public init(
+        isPresent: Bool = false,
+        percentage: Double = 0.0,
+        isCharging: Bool = false,
+        cycleCount: Int? = nil,
+        healthPercentage: Double? = nil,
+        condition: String? = nil
+    ) {
+        self.isPresent = isPresent
+        self.percentage = percentage
+        self.isCharging = isCharging
+        self.cycleCount = cycleCount
+        self.healthPercentage = healthPercentage
+        self.condition = condition
+    }
+}
+
+public struct SystemStats: Sendable {
+    public let cpu: CPUStats
+    public let memory: MemoryStats
+    public let storage: StorageStats
+    public let network: NetworkStats
+    public let battery: BatteryStats
+    public let systemUptime: TimeInterval
+    public let timestamp: Date
+    
+    public init(
+        cpu: CPUStats = CPUStats(),
+        memory: MemoryStats = MemoryStats(),
+        storage: StorageStats = StorageStats(),
+        network: NetworkStats = NetworkStats(),
+        battery: BatteryStats = BatteryStats(),
+        systemUptime: TimeInterval = ProcessInfo.processInfo.systemUptime,
+        timestamp: Date = Date()
+    ) {
+        self.cpu = cpu
+        self.memory = memory
+        self.storage = storage
+        self.network = network
+        self.battery = battery
+        self.systemUptime = systemUptime
+        self.timestamp = timestamp
+    }
+    
+    public var formattedUptime: String {
+        let totalSeconds = Int(systemUptime)
+        let days = totalSeconds / 86400
+        let hours = (totalSeconds % 86400) / 3600
+        let minutes = (totalSeconds % 3600) / 60
+        
+        if days > 0 {
+            return "\(days)d \(hours)h \(minutes)m"
+        } else if hours > 0 {
+            return "\(hours)h \(minutes)m"
+        } else {
+            return "\(minutes)m"
+        }
+    }
+}
