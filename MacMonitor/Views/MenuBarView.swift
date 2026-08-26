@@ -27,6 +27,7 @@ public struct MenuBarView: View {
                     memoryCard
                     networkCard
                     storageCard
+                    appSwitcherCard
                     cacheCleanerCard
                     clipboardCard
                     systemInfoBar
@@ -498,6 +499,50 @@ public struct MenuBarView: View {
                         .font(.system(size: 10))
                         .foregroundColor(.white.opacity(0.4))
                 }
+            }
+        }
+    }
+    
+    // MARK: - App Switcher Card
+    
+    private var appSwitcherCard: some View {
+        premiumCard(
+            title: "App Switcher",
+            iconName: "rectangle.2.swap",
+            gradient: [Color(red: 0.2, green: 0.7, blue: 0.9), Color(red: 0.1, green: 0.4, blue: 0.8)],
+            mainMetric: "⌥Tab",
+            subMetric: "shortcut"
+        ) {
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Press ⌥+Tab to switch apps")
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundColor(.white.opacity(0.85))
+                    Text("Instant native window switching")
+                        .font(.system(size: 8))
+                        .foregroundColor(.white.opacity(0.45))
+                }
+                
+                Spacer()
+                
+                Button(action: {
+                    AppSwitcherManager.shared.startSwitching()
+                }) {
+                    HStack(spacing: 3) {
+                        Image(systemName: "play.fill")
+                            .font(.system(size: 8))
+                        Text("Launch")
+                            .font(.system(size: 9, weight: .bold))
+                    }
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(
+                        LinearGradient(colors: [.blue, .cyan], startPoint: .leading, endPoint: .trailing)
+                    )
+                    .cornerRadius(5)
+                }
+                .buttonStyle(.plain)
             }
         }
     }

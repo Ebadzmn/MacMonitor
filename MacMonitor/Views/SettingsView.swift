@@ -9,6 +9,8 @@ public struct SettingsView: View {
     @ObservedObject var viewModel: MonitorViewModel
     @Environment(\.dismiss) private var dismiss
     
+    @State private var selectedTab: Int = 0
+
     public init(viewModel: MonitorViewModel) {
         self.viewModel = viewModel
     }
@@ -62,60 +64,73 @@ public struct SettingsView: View {
             .padding(.vertical, 10)
             .background(Color.white.opacity(0.03))
             
+            // Tab Selector
+            HStack(spacing: 6) {
+                tabButton(title: "System Stats", icon: "gauge", tabIndex: 0)
+                tabButton(title: "App Switcher (⌥Tab)", icon: "rectangle.2.swap", tabIndex: 1)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(Color.black.opacity(0.2))
+
             Divider()
                 .background(Color.white.opacity(0.08))
             
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 12) {
-                    // Menu Bar Display Items Group
-                    preferenceGroup(title: "MENU BAR DISPLAY") {
-                        VStack(spacing: 1) {
-                            preferenceToggleRow(title: "Show App Icon", icon: "cpu", color: Color(red: 0.3, green: 0.6, blue: 1.0), isOn: $viewModel.showIconInMenuBar, showDivider: true)
-                            preferenceToggleRow(title: "Compact Mode", icon: "arrow.right.and.line.vertical.and.arrow.left", color: Color(red: 0.9, green: 0.5, blue: 0.2), isOn: $viewModel.useCompactMenuBar, showDivider: true)
-                            preferenceToggleRow(title: "Auto-Compact on Screen Record", icon: "record.circle", color: Color(red: 1.0, green: 0.3, blue: 0.4), isOn: $viewModel.autoCompactOnRecording, showDivider: true)
-                            preferenceToggleRow(title: "CPU Usage", icon: "cpu", color: Color(red: 0.3, green: 0.6, blue: 1.0), isOn: $viewModel.showCPUInMenuBar, showDivider: true)
-                            preferenceToggleRow(title: "RAM Usage", icon: "memorychip", color: Color(red: 0.3, green: 0.8, blue: 0.5), isOn: $viewModel.showRAMInMenuBar, showDivider: true)
-                            preferenceToggleRow(title: "Storage Usage", icon: "internaldrive.fill", color: Color(red: 0.7, green: 0.4, blue: 1.0), isOn: $viewModel.showStorageInMenuBar, showDivider: true)
-                            preferenceToggleRow(title: "Network Speed", icon: "network", color: Color(red: 1.0, green: 0.6, blue: 0.2), isOn: $viewModel.showNetworkInMenuBar, showDivider: false)
+            if selectedTab == 0 {
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(spacing: 12) {
+                        // Menu Bar Display Items Group
+                        preferenceGroup(title: "MENU BAR DISPLAY") {
+                            VStack(spacing: 1) {
+                                preferenceToggleRow(title: "Show App Icon", icon: "cpu", color: Color(red: 0.3, green: 0.6, blue: 1.0), isOn: $viewModel.showIconInMenuBar, showDivider: true)
+                                preferenceToggleRow(title: "Compact Mode", icon: "arrow.right.and.line.vertical.and.arrow.left", color: Color(red: 0.9, green: 0.5, blue: 0.2), isOn: $viewModel.useCompactMenuBar, showDivider: true)
+                                preferenceToggleRow(title: "Auto-Compact on Screen Record", icon: "record.circle", color: Color(red: 1.0, green: 0.3, blue: 0.4), isOn: $viewModel.autoCompactOnRecording, showDivider: true)
+                                preferenceToggleRow(title: "CPU Usage", icon: "cpu", color: Color(red: 0.3, green: 0.6, blue: 1.0), isOn: $viewModel.showCPUInMenuBar, showDivider: true)
+                                preferenceToggleRow(title: "RAM Usage", icon: "memorychip", color: Color(red: 0.3, green: 0.8, blue: 0.5), isOn: $viewModel.showRAMInMenuBar, showDivider: true)
+                                preferenceToggleRow(title: "Storage Usage", icon: "internaldrive.fill", color: Color(red: 0.7, green: 0.4, blue: 1.0), isOn: $viewModel.showStorageInMenuBar, showDivider: true)
+                                preferenceToggleRow(title: "Network Speed", icon: "network", color: Color(red: 1.0, green: 0.6, blue: 0.2), isOn: $viewModel.showNetworkInMenuBar, showDivider: false)
+                            }
+                        }
+                        
+                        // General Settings Group
+                        preferenceGroup(title: "SYSTEM & STARTUP") {
+                            preferenceToggleRow(title: "Launch at Login", icon: "power", color: Color(red: 0.2, green: 0.8, blue: 0.9), isOn: $viewModel.launchAtLogin, showDivider: false)
+                        }
+                        
+                        // Update Rate Group
+                        preferenceGroup(title: "REFRESH INTERVAL") {
+                            HStack {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "timer")
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .foregroundColor(.white.opacity(0.7))
+                                    Text("Update Rate")
+                                        .font(.system(size: 11, weight: .medium))
+                                        .foregroundColor(.white.opacity(0.9))
+                                }
+                                
+                                Spacer()
+                                
+                                Picker("", selection: $viewModel.updateIntervalSeconds) {
+                                    Text("1s").tag(1.0)
+                                    Text("2s").tag(2.0)
+                                    Text("5s").tag(5.0)
+                                }
+                                .pickerStyle(.segmented)
+                                .frame(width: 120)
+                                .scaleEffect(0.85, anchor: .trailing)
+                            }
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
                         }
                     }
-                    
-                    // General Settings Group
-                    preferenceGroup(title: "SYSTEM & STARTUP") {
-                        preferenceToggleRow(title: "Launch at Login", icon: "power", color: Color(red: 0.2, green: 0.8, blue: 0.9), isOn: $viewModel.launchAtLogin, showDivider: false)
-                    }
-                    
-                    // Update Rate Group
-                    preferenceGroup(title: "REFRESH INTERVAL") {
-                        HStack {
-                            HStack(spacing: 8) {
-                                Image(systemName: "timer")
-                                    .font(.system(size: 11, weight: .semibold))
-                                    .foregroundColor(.white.opacity(0.7))
-                                Text("Update Rate")
-                                    .font(.system(size: 11, weight: .medium))
-                                    .foregroundColor(.white.opacity(0.9))
-                            }
-                            
-                            Spacer()
-                            
-                            Picker("", selection: $viewModel.updateIntervalSeconds) {
-                                Text("1s").tag(1.0)
-                                Text("2s").tag(2.0)
-                                Text("5s").tag(5.0)
-                            }
-                            .pickerStyle(.segmented)
-                            .frame(width: 120)
-                            .scaleEffect(0.85, anchor: .trailing)
-                        }
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                    }
+                    .padding(12)
                 }
-                .padding(12)
+            } else {
+                AppSwitcherSettingsView()
             }
         }
-        .frame(width: 320, height: 420)
+        .frame(width: 380, height: 500)
         .background(
             ZStack {
                 Color(red: 0.08, green: 0.08, blue: 0.12)
@@ -128,6 +143,29 @@ public struct SettingsView: View {
                 )
             }
         )
+    }
+
+    private func tabButton(title: String, icon: String, tabIndex: Int) -> some View {
+        Button(action: { selectedTab = tabIndex }) {
+            HStack(spacing: 5) {
+                Image(systemName: icon)
+                    .font(.system(size: 10, weight: .bold))
+                Text(title)
+                    .font(.system(size: 11, weight: .semibold))
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(selectedTab == tabIndex ? Color.blue.opacity(0.3) : Color.white.opacity(0.04))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(selectedTab == tabIndex ? Color.blue.opacity(0.6) : Color.white.opacity(0.06), lineWidth: 1)
+                    )
+            )
+            .foregroundColor(selectedTab == tabIndex ? .white : .white.opacity(0.6))
+        }
+        .buttonStyle(.plain)
     }
     
     private func preferenceGroup<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
@@ -187,3 +225,4 @@ public struct SettingsView: View {
         }
     }
 }
+
