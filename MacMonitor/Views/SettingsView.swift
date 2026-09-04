@@ -120,6 +120,65 @@ public struct SettingsView: View {
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                     }
+                    
+                    // Account & Session
+                    preferenceGroup(title: "USER ACCOUNT") {
+                        HStack {
+                            ZStack {
+                                Circle()
+                                    .fill(
+                                        LinearGradient(
+                                            colors: [.orange, .red],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
+                                    )
+                                    .frame(width: 28, height: 28)
+                                
+                                Text(String(AuthService.shared.currentUser?.name.prefix(1) ?? "U"))
+                                    .font(.system(size: 12, weight: .bold))
+                                    .foregroundColor(.white)
+                            }
+                            
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(AuthService.shared.currentUser?.name ?? "Logged In User")
+                                    .font(.system(size: 11, weight: .bold))
+                                    .foregroundColor(.white)
+                                
+                                Text(AuthService.shared.currentUser?.email ?? "Active Session")
+                                    .font(.system(size: 9))
+                                    .foregroundColor(.white.opacity(0.45))
+                            }
+                            
+                            Spacer()
+                            
+                            Button(action: {
+                                withAnimation {
+                                    AuthService.shared.logout()
+                                    if let onClose = onClose {
+                                        onClose()
+                                    }
+                                }
+                            }) {
+                                Text("Sign Out")
+                                    .font(.system(size: 9, weight: .bold))
+                                    .foregroundColor(.red.opacity(0.9))
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                            .fill(Color.red.opacity(0.12))
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                                    .strokeBorder(Color.red.opacity(0.3), lineWidth: 0.6)
+                                            )
+                                    )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 8)
+                    }
                 }
                 .padding(12)
             }

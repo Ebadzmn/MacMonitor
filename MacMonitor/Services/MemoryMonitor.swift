@@ -47,6 +47,14 @@ public final class MemoryMonitor: Sendable {
         let availableFree = min(freeAndInactiveBytes, totalMemory > usedBytes ? (totalMemory - usedBytes) : 0)
         let actualUsed = min(usedBytes, totalMemory)
         
+        // Swap memory check via sysctl vm.swapusage
+        var swapBytes: UInt64 = 0
+        var swapUsage = xsw_usage()
+        var swapSize = MemoryLayout<xsw_usage>.size
+        if sysctlbyname("vm.swapusage", &swapUsage, &swapSize, nil, 0) == 0 {
+            swapBytes = UInt64(swapUsage.xsu_used)
+        }
+        
         let percentage = (Double(actualUsed) / Double(totalMemory)) * 100.0
         let clampedPercentage = min(max(percentage, 0.0), 100.0)
         
@@ -54,7 +62,11 @@ public final class MemoryMonitor: Sendable {
             usedBytes: actualUsed,
             totalBytes: totalMemory,
             freeBytes: availableFree,
-            usagePercentage: clampedPercentage
+            usagePercentage: clampedPercentage,
+            activeBytes: activeBytes,
+            wireBytes: wireBytes,
+            compressedBytes: compressedBytes,
+            swapBytes: swapBytes
         )
     }
 }

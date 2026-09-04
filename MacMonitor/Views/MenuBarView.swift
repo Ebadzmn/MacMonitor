@@ -7,6 +7,7 @@ import SwiftUI
 
 public enum MenuBarScreen {
     case overview
+    case metricDetail(MetricDetailType)
     case processManager
     case clipboardHistory
     case cacheCleaner
@@ -15,6 +16,7 @@ public enum MenuBarScreen {
 
 public struct MenuBarView: View {
     @ObservedObject var viewModel: MonitorViewModel
+    @ObservedObject var authService: AuthService = AuthService.shared
     @State private var activeScreen: MenuBarScreen = .overview
     @State private var isHovering = false
     
@@ -24,11 +26,31 @@ public struct MenuBarView: View {
     
     public var body: some View {
         ZStack(alignment: .top) {
+            if !authService.isLoggedIn {
+                AuthView()
+                    .transition(.asymmetric(insertion: .opacity, removal: .move(edge: .leading).combined(with: .opacity)))
+            } else {
+                authenticatedContent
+                    .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
+            }
+        }
+        .frame(width: 360, height: 620, alignment: .top)
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: authService.isLoggedIn)
+    }
+    
+    private var authenticatedContent: some View {
+        ZStack(alignment: .top) {
             switch activeScreen {
             case .overview:
                 overviewView
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     .transition(.asymmetric(insertion: .opacity, removal: .opacity))
+            case .metricDetail(let type):
+                MetricDetailView(viewModel: viewModel, detailType: type, onBack: {
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .overview }
+                })
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .trailing).combined(with: .opacity)))
             case .processManager:
                 ProcessManagerView(viewModel: viewModel, onClose: {
                     withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .overview }
@@ -135,9 +157,28 @@ public struct MenuBarView: View {
                 }
                 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Mac Monitor")
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
+                    HStack(spacing: 6) {
+                        Text("Mac Monitor")
+                            .font(.system(size: 14, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                        
+                        if let user = authService.currentUser, user.isTrialActive {
+                            HStack(spacing: 2) {
+                                Image(systemName: "sparkles")
+                                    .font(.system(size: 7, weight: .black))
+                                Text("\(user.trialDaysRemaining)d Trial")
+                                    .font(.system(size: 8, weight: .heavy, design: .rounded))
+                            }
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 2)
+                            .background(
+                                LinearGradient(colors: [.orange, .pink], startPoint: .leading, endPoint: .trailing)
+                            )
+                            .cornerRadius(4)
+                        }
+                    }
+                    
                     Text("System Overview")
                         .font(.system(size: 10, weight: .medium))
                         .foregroundColor(.white.opacity(0.45))
@@ -202,24 +243,22 @@ public struct MenuBarView: View {
         premiumCard(
             title: "CPU",
             iconName: "cpu",
-            gradient: [Color(red: 0.3, green: 0.5, blue: 1.0), Color(red: 0.2, green: 0.7, blue: 1.0)],
-            mainMetric: String(format: "%.1f%%", viewModel.stats.cpu.usagePercentage),
-            subMetric: "\(viewModel.stats.cpu.coreCount) Cores · \(cpuStatusText)"
+            gradient: [Color(red: 0.0, green: 0.5, blue: 1.0), Color(red: 0.0, green: 0.7, blue: 1.0)],
+            mainMetric: String(format: "%.0f%%", viewModel.stats.cpu.usagePercentage),
+            subMetric: "\(viewModel.stats.cpu.coreCount) Cores · \(cpuStatusText)",
+            onTap: {
+                withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .metricDetail(.cpu) }
+            }
         ) {
             VStack(spacing: 8) {
-                GradientProgressBar(
-                    value: viewModel.stats.cpu.usagePercentage,
-                    colors: cpuProgressColors,
-                    height: 6
-                )
-                
-                CPUHistoryGraphView(
+                // Exact matching discrete vertical bar histogram graph
+                HistogramBarStripView(
                     history: viewModel.cpuHistory,
-                    lineColors: [Color(red: 0.3, green: 0.5, blue: 1.0), .cyan],
-                    fillColors: [Color.blue.opacity(0.2), Color.blue.opacity(0.0)]
+                    barColor: Color(red: 0.0, green: 0.48, blue: 1.0),
+                    barWidth: 2.0,
+                    barSpacing: 1.5,
+                    height: 20
                 )
-                .frame(height: 32)
-                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
             }
         }
     }
@@ -245,23 +284,20 @@ public struct MenuBarView: View {
             title: "GPU",
             iconName: "square.stack.3d.up.fill",
             gradient: [Color(red: 0.75, green: 0.35, blue: 0.95), Color(red: 0.55, green: 0.25, blue: 0.95)],
-            mainMetric: String(format: "%.1f%%", viewModel.stats.gpu.usagePercentage),
-            subMetric: "\(viewModel.stats.gpu.name) · \(gpuStatusText)"
+            mainMetric: String(format: "%.0f%%", viewModel.stats.gpu.usagePercentage),
+            subMetric: "\(viewModel.stats.gpu.name) · \(gpuStatusText)",
+            onTap: {
+                withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .metricDetail(.gpu) }
+            }
         ) {
             VStack(spacing: 8) {
-                GradientProgressBar(
-                    value: viewModel.stats.gpu.usagePercentage,
-                    colors: gpuProgressColors,
-                    height: 6
-                )
-                
-                CPUHistoryGraphView(
+                HistogramBarStripView(
                     history: viewModel.gpuHistory,
-                    lineColors: [Color(red: 0.85, green: 0.4, blue: 1.0), Color(red: 0.5, green: 0.3, blue: 1.0)],
-                    fillColors: [Color.purple.opacity(0.2), Color.purple.opacity(0.0)]
+                    barColor: Color(red: 0.75, green: 0.35, blue: 0.95),
+                    barWidth: 2.0,
+                    barSpacing: 1.5,
+                    height: 20
                 )
-                .frame(height: 32)
-                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 
                 if viewModel.stats.gpu.memoryUsedBytes > 0 {
                     HStack {
@@ -302,7 +338,11 @@ public struct MenuBarView: View {
             title: "Memory",
             iconName: "memorychip",
             gradient: [Color(red: 0.2, green: 0.8, blue: 0.5), Color(red: 0.1, green: 0.9, blue: 0.7)],
-            mainMetric: String(format: "%.1f%%", viewModel.stats.memory.usagePercentage)
+            mainMetric: String(format: "%.1f%%", viewModel.stats.memory.usagePercentage),
+            subMetric: "\(viewModel.stats.memory.formattedUsed) of \(viewModel.stats.memory.formattedTotal)",
+            onTap: {
+                withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .metricDetail(.memory) }
+            }
         ) {
             HStack(spacing: 14) {
                 CircularProgressView(
@@ -390,7 +430,11 @@ public struct MenuBarView: View {
             title: "Network",
             iconName: "network",
             gradient: [Color(red: 1.0, green: 0.6, blue: 0.2), Color(red: 1.0, green: 0.4, blue: 0.3)],
-            mainMetric: nil
+            mainMetric: nil,
+            subMetric: "Activity & Throughput",
+            onTap: {
+                withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .metricDetail(.network) }
+            }
         ) {
             VStack(spacing: 10) {
                 // Speed indicators
@@ -490,7 +534,10 @@ public struct MenuBarView: View {
             iconName: "internaldrive.fill",
             gradient: [Color(red: 0.6, green: 0.3, blue: 1.0), Color(red: 0.4, green: 0.2, blue: 0.9)],
             mainMetric: String(format: "%.1f%%", viewModel.stats.storage.usagePercentage),
-            subMetric: "\(viewModel.stats.storage.formattedFree) available"
+            subMetric: "\(viewModel.stats.storage.formattedFree) available",
+            onTap: {
+                withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .metricDetail(.storage) }
+            }
         ) {
             VStack(alignment: .leading, spacing: 6) {
                 GradientProgressBar(
@@ -825,69 +872,91 @@ public struct MenuBarView: View {
         gradient: [Color],
         mainMetric: String?,
         subMetric: String? = nil,
+        onTap: (() -> Void)? = nil,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            // Card header
-            HStack(alignment: .center, spacing: 8) {
-                // Icon badge with glow
-                ZStack {
-                    RoundedRectangle(cornerRadius: 7, style: .continuous)
-                        .fill(
-                            LinearGradient(colors: gradient, startPoint: .topLeading, endPoint: .bottomTrailing)
-                                .opacity(0.15)
-                        )
-                        .frame(width: 26, height: 26)
+        Button(action: {
+            onTap?()
+        }) {
+            VStack(alignment: .leading, spacing: 10) {
+                // Card header
+                HStack(alignment: .center, spacing: 8) {
+                    // Icon badge with glow
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                            .fill(
+                                LinearGradient(colors: gradient, startPoint: .topLeading, endPoint: .bottomTrailing)
+                                    .opacity(0.15)
+                            )
+                            .frame(width: 26, height: 26)
+                        
+                        Image(systemName: iconName)
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(
+                                LinearGradient(colors: gradient, startPoint: .topLeading, endPoint: .bottomTrailing)
+                            )
+                    }
                     
-                    Image(systemName: iconName)
+                    Text(title)
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(
-                            LinearGradient(colors: gradient, startPoint: .topLeading, endPoint: .bottomTrailing)
-                        )
+                        .foregroundColor(.white.opacity(0.6))
+                    
+                    if onTap != nil {
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundColor(.white.opacity(0.3))
+                    }
+                    
+                    Spacer()
+                    
+                    if let mainMetric = mainMetric {
+                        Text(mainMetric)
+                            .font(.system(size: 22, weight: .heavy, design: .rounded))
+                            .foregroundStyle(
+                                LinearGradient(colors: [.white, .white.opacity(0.7)], startPoint: .top, endPoint: .bottom)
+                            )
+                            .contentTransition(.numericText())
+                            .animation(.easeInOut(duration: 0.3), value: mainMetric)
+                    }
                 }
                 
-                Text(title)
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundColor(.white.opacity(0.6))
+                // Content slot
+                content()
                 
-                Spacer()
-                
-                if let mainMetric = mainMetric {
-                    Text(mainMetric)
-                        .font(.system(size: 22, weight: .heavy, design: .rounded))
-                        .foregroundStyle(
-                            LinearGradient(colors: [.white, .white.opacity(0.7)], startPoint: .top, endPoint: .bottom)
-                        )
-                        .contentTransition(.numericText())
-                        .animation(.easeInOut(duration: 0.3), value: mainMetric)
+                // Sub-metric
+                if let subMetric = subMetric {
+                    HStack {
+                        Text(subMetric)
+                            .font(.system(size: 10, weight: .medium))
+                            .foregroundColor(.white.opacity(0.4))
+                        
+                        if onTap != nil {
+                            Spacer()
+                            Text("Details →")
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundColor(gradient[0].opacity(0.8))
+                        }
+                    }
                 }
             }
-            
-            // Content slot
-            content()
-            
-            // Sub-metric
-            if let subMetric = subMetric {
-                Text(subMetric)
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundColor(.white.opacity(0.4))
-            }
+            .padding(14)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Color.white.opacity(0.04))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [gradient[0].opacity(0.2), Color.white.opacity(0.06)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 0.5
+                    )
+            )
         }
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color.white.opacity(0.04))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(
-                    LinearGradient(
-                        colors: [gradient[0].opacity(0.2), Color.white.opacity(0.06)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 0.5
-                )
-        )
+        .buttonStyle(.plain)
+        .disabled(onTap == nil)
     }
 }

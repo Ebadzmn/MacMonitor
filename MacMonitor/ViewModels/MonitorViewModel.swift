@@ -23,11 +23,11 @@ public enum MenuBarDisplayStyle: String, CaseIterable, Identifiable {
 @MainActor
 public final class MonitorViewModel: ObservableObject {
     @Published public private(set) var stats: SystemStats = SystemStats()
-    @Published public private(set) var cpuHistory: [Double] = Array(repeating: 0.0, count: 20)
-    @Published public private(set) var gpuHistory: [Double] = Array(repeating: 0.0, count: 20)
-    @Published public private(set) var memoryHistory: [Double] = Array(repeating: 0.0, count: 20)
-    @Published public private(set) var downloadHistory: [Double] = Array(repeating: 0.0, count: 20)
-    @Published public private(set) var uploadHistory: [Double] = Array(repeating: 0.0, count: 20)
+    @Published public private(set) var cpuHistory: [Double] = Array(repeating: 0.0, count: 60)
+    @Published public private(set) var gpuHistory: [Double] = Array(repeating: 0.0, count: 60)
+    @Published public private(set) var memoryHistory: [Double] = Array(repeating: 0.0, count: 60)
+    @Published public private(set) var downloadHistory: [Double] = Array(repeating: 0.0, count: 60)
+    @Published public private(set) var uploadHistory: [Double] = Array(repeating: 0.0, count: 60)
     @Published public private(set) var runningProcesses: [AppProcessInfo] = []
     
     // User Settings
@@ -62,7 +62,7 @@ public final class MonitorViewModel: ObservableObject {
     public let cacheCleaner = CacheCleanerService()
     
     private var timer: Timer?
-    private let maxHistoryCount = 25
+    private let maxHistoryCount = 60
     
     public init() {
         if #available(macOS 13.0, *) {

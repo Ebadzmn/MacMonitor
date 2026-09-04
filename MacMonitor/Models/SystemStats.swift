@@ -26,12 +26,29 @@ public struct MemoryStats: Sendable {
     public let totalBytes: UInt64
     public let freeBytes: UInt64
     public let usagePercentage: Double
+    public let activeBytes: UInt64
+    public let wireBytes: UInt64
+    public let compressedBytes: UInt64
+    public let swapBytes: UInt64
     
-    public init(usedBytes: UInt64 = 0, totalBytes: UInt64 = 0, freeBytes: UInt64 = 0, usagePercentage: Double = 0.0) {
+    public init(
+        usedBytes: UInt64 = 0,
+        totalBytes: UInt64 = 0,
+        freeBytes: UInt64 = 0,
+        usagePercentage: Double = 0.0,
+        activeBytes: UInt64 = 0,
+        wireBytes: UInt64 = 0,
+        compressedBytes: UInt64 = 0,
+        swapBytes: UInt64 = 0
+    ) {
         self.usedBytes = usedBytes
         self.totalBytes = totalBytes
         self.freeBytes = freeBytes
         self.usagePercentage = usagePercentage
+        self.activeBytes = activeBytes
+        self.wireBytes = wireBytes
+        self.compressedBytes = compressedBytes
+        self.swapBytes = swapBytes
     }
     
     public var formattedUsed: String {
@@ -44,6 +61,22 @@ public struct MemoryStats: Sendable {
     
     public var formattedFree: String {
         ByteCountFormatter.string(fromByteCount: Int64(freeBytes), countStyle: .memory)
+    }
+    
+    public var formattedActive: String {
+        ByteCountFormatter.string(fromByteCount: Int64(activeBytes), countStyle: .memory)
+    }
+    
+    public var formattedWired: String {
+        ByteCountFormatter.string(fromByteCount: Int64(wireBytes), countStyle: .memory)
+    }
+    
+    public var formattedCompressed: String {
+        ByteCountFormatter.string(fromByteCount: Int64(compressedBytes), countStyle: .memory)
+    }
+    
+    public var formattedSwap: String {
+        ByteCountFormatter.string(fromByteCount: Int64(swapBytes), countStyle: .memory)
     }
 }
 
