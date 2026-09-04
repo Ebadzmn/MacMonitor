@@ -8,10 +8,16 @@ import Foundation
 public struct CPUStats: Sendable {
     public let usagePercentage: Double
     public let coreCount: Int
+    public let perCoreUsage: [Double]
     
-    public init(usagePercentage: Double = 0.0, coreCount: Int = ProcessInfo.processInfo.processorCount) {
+    public init(
+        usagePercentage: Double = 0.0,
+        coreCount: Int = ProcessInfo.processInfo.processorCount,
+        perCoreUsage: [Double] = []
+    ) {
         self.usagePercentage = usagePercentage
         self.coreCount = coreCount
+        self.perCoreUsage = perCoreUsage.isEmpty ? Array(repeating: usagePercentage, count: coreCount) : perCoreUsage
     }
 }
 
@@ -122,8 +128,42 @@ public struct BatteryStats: Sendable {
     }
 }
 
+public struct GPUStats: Sendable {
+    public let name: String
+    public let usagePercentage: Double
+    public let memoryUsedBytes: UInt64
+    public let memoryTotalBytes: UInt64
+    public let rendererPercentage: Double
+    public let tilerPercentage: Double
+    
+    public init(
+        name: String = "Apple GPU",
+        usagePercentage: Double = 0.0,
+        memoryUsedBytes: UInt64 = 0,
+        memoryTotalBytes: UInt64 = 0,
+        rendererPercentage: Double = 0.0,
+        tilerPercentage: Double = 0.0
+    ) {
+        self.name = name
+        self.usagePercentage = usagePercentage
+        self.memoryUsedBytes = memoryUsedBytes
+        self.memoryTotalBytes = memoryTotalBytes
+        self.rendererPercentage = rendererPercentage
+        self.tilerPercentage = tilerPercentage
+    }
+    
+    public var formattedMemoryUsed: String {
+        ByteCountFormatter.string(fromByteCount: Int64(memoryUsedBytes), countStyle: .memory)
+    }
+    
+    public var formattedMemoryTotal: String {
+        ByteCountFormatter.string(fromByteCount: Int64(memoryTotalBytes), countStyle: .memory)
+    }
+}
+
 public struct SystemStats: Sendable {
     public let cpu: CPUStats
+    public let gpu: GPUStats
     public let memory: MemoryStats
     public let storage: StorageStats
     public let network: NetworkStats
@@ -133,6 +173,7 @@ public struct SystemStats: Sendable {
     
     public init(
         cpu: CPUStats = CPUStats(),
+        gpu: GPUStats = GPUStats(),
         memory: MemoryStats = MemoryStats(),
         storage: StorageStats = StorageStats(),
         network: NetworkStats = NetworkStats(),
@@ -141,6 +182,7 @@ public struct SystemStats: Sendable {
         timestamp: Date = Date()
     ) {
         self.cpu = cpu
+        self.gpu = gpu
         self.memory = memory
         self.storage = storage
         self.network = network

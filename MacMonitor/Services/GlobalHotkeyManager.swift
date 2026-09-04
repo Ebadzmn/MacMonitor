@@ -37,11 +37,7 @@ public final class GlobalHotkeyManager {
 
                 if status == noErr {
                     DispatchQueue.main.async {
-                        if hotKeyID.id == 1 {
-                            AppSwitcherManager.shared.handleHotkeyTrigger(isShiftPressed: false)
-                        } else if hotKeyID.id == 2 {
-                            AppSwitcherManager.shared.handleHotkeyTrigger(isShiftPressed: true)
-                        }
+                        AltTabSearchManager.shared.toggle()
                     }
                 }
                 return noErr

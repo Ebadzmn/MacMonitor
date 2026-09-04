@@ -7,6 +7,7 @@ import SwiftUI
 
 public struct ClipboardHistoryView: View {
     @ObservedObject var clipboardMonitor: ClipboardMonitor
+    public var onClose: (() -> Void)? = nil
     @State private var searchText = ""
     @State private var copiedItemId: UUID? = nil
     
@@ -18,8 +19,9 @@ public struct ClipboardHistoryView: View {
         }
     }
     
-    public init(clipboardMonitor: ClipboardMonitor) {
+    public init(clipboardMonitor: ClipboardMonitor, onClose: (() -> Void)? = nil) {
         self.clipboardMonitor = clipboardMonitor
+        self.onClose = onClose
     }
     
     public var body: some View {
@@ -52,6 +54,17 @@ public struct ClipboardHistoryView: View {
                         .padding(.vertical, 4)
                         .background(Color.red.opacity(0.1))
                         .cornerRadius(6)
+                    }
+                    .buttonStyle(.plain)
+                }
+                
+                if let onClose = onClose {
+                    Button(action: { onClose() }) {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundColor(.white.opacity(0.5))
+                            .frame(width: 24, height: 24)
+                            .background(Circle().fill(Color.white.opacity(0.08)))
                     }
                     .buttonStyle(.plain)
                 }
@@ -145,9 +158,9 @@ public struct ClipboardHistoryView: View {
                     .padding(.horizontal, 12)
                     .padding(.bottom, 10)
                 }
-                .frame(maxHeight: 280)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }
 

@@ -24,10 +24,10 @@ public class AppDelegate: NSObject, NSApplicationDelegate {
         // 1. Prevent AppKit from terminating when last window closes
         NSApplication.shared.setActivationPolicy(.accessory)
         
-        // 2. Initialize App Switcher background listener
-        _ = AppSwitcherManager.shared
-        
-        // 3. Initialize Native NSStatusItem & NSPopover Manager
+        // 2. Initialize Native NSStatusItem & NSPopover Manager
         menuBarController = MenuBarController.shared
+        
+        // 3. Initialize Global Alt+Tab Search Hotkey (Option+Tab)
+        GlobalHotkeyManager.shared.setupGlobalHotkeys()
     }
 }

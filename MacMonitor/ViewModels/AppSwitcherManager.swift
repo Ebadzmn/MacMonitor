@@ -15,19 +15,26 @@ public final class AppSwitcherManager: ObservableObject, KeyboardMonitorDelegate
 
     // MARK: - Published State
     @Published public var isPresented: Bool = false
+    @Published public var rawWindows: [WindowItem] = []
+    @Published public var searchQuery: String = "" {
+        didSet {
+            updateFilteredWindows()
+        }
+    }
     @Published public var windows: [WindowItem] = []
     @Published public var selectedIndex: Int = 0
     @Published public var isAccessibilityGranted: Bool = false
+    @Published public var matchedAppName: String? = nil
 
     // MARK: - Settings
-    @AppStorage("switcher_enabled") public var enableAppSwitcher: Bool = true {
+    @AppStorage("switcher_enabled") public var enableAppSwitcher: Bool = false {
         didSet { updateMonitoringState() }
     }
-    @AppStorage("switcher_showAppNames") public var showAppNames: Bool = true
-    @AppStorage("switcher_animationEnabled") public var animationEnabled: Bool = true
-    @AppStorage("switcher_includeMinimized") public var includeMinimizedApps: Bool = true
+    @AppStorage("switcher_showAppNames") public var showAppNames: Bool = false
+    @AppStorage("switcher_animationEnabled") public var animationEnabled: Bool = false
+    @AppStorage("switcher_includeMinimized") public var includeMinimizedApps: Bool = false
     @AppStorage("switcher_includeNoWindowApps") public var includeAppsWithoutVisibleWindows: Bool = false
-    @AppStorage("switcher_showCurrentApp") public var showCurrentAppInSwitcher: Bool = true
+    @AppStorage("switcher_showCurrentApp") public var showCurrentAppInSwitcher: Bool = false
     @AppStorage("switcher_appearance") public var appearanceMode: String = "dark"
 
     // MARK: - Active Key Monitors
@@ -46,9 +53,7 @@ public final class AppSwitcherManager: ObservableObject, KeyboardMonitorDelegate
     private var cancellables = Set<AnyCancellable>()
 
     private init() {
-        checkPermissions()
-        KeyboardMonitor.shared.delegate = self
-        setupObservers()
+        // Disabled by default
         updateMonitoringState()
     }
 
@@ -134,6 +139,8 @@ public final class AppSwitcherManager: ObservableObject, KeyboardMonitorDelegate
         let activeWins = WindowManager.shared.fetchAllActiveWindows(includeMinimized: includeMinimizedApps)
         guard !activeWins.isEmpty else { return }
 
+        self.rawWindows = activeWins
+        self.searchQuery = ""
         self.windows = activeWins
 
         if isShiftPressed {
@@ -146,6 +153,71 @@ public final class AppSwitcherManager: ObservableObject, KeyboardMonitorDelegate
         KeyboardMonitor.shared.setSwitcherActive(true)
         attachActiveKeyMonitors()
         SwitcherWindowController.shared.showWindow(manager: self)
+    }
+
+    public func updateFilteredWindows() {
+        let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+
+        // 1. Empty query → restore full list of currently open apps/windows
+        if query.isEmpty {
+            self.matchedAppName = nil
+            self.windows = rawWindows
+            self.selectedIndex = min(selectedIndex, max(0, self.windows.count - 1))
+            return
+        }
+
+        var results: [WindowItem] = []
+
+        // Check if query matches a specific app provider directly (e.g. "ant", "xco", "vsc", "and", "cur", etc.)
+        if let matchingProvider = AppRecentItemsRegistry.shared.matchingProvider(for: query) {
+            self.matchedAppName = matchingProvider.appName
+
+            // EXCLUSIVE TARGET APP MODE:
+            // Show ONLY the matching app's open windows (strict bundle identifier match) + its recent projects.
+            // Hide ALL other apps entirely.
+            for win in rawWindows {
+                if win.bundleIdentifier.lowercased() == matchingProvider.bundleIdentifier.lowercased() ||
+                   win.appName.localizedCaseInsensitiveContains(matchingProvider.appName) {
+                    results.append(win)
+                }
+            }
+
+            // Append matching provider's recent projects
+            let recentProjects = matchingProvider.fetchRecentItems(matching: query, limit: 35)
+            for project in recentProjects {
+                let alreadyShown = results.contains {
+                    $0.projectName.caseInsensitiveCompare(project.name) == .orderedSame
+                }
+                if !alreadyShown {
+                    results.append(AppRecentItemsRegistry.shared.convertToWindowItem(project, index: results.count + 1))
+                }
+            }
+        } else {
+            self.matchedAppName = nil
+
+            // GENERAL SEARCH MODE:
+            // Match open windows by appName or projectName
+            for win in rawWindows {
+                if win.appName.localizedCaseInsensitiveContains(query) ||
+                   win.projectName.localizedCaseInsensitiveContains(query) {
+                    results.append(win)
+                }
+            }
+
+            // Also search recent projects across all registered providers
+            let matchingRecent = AppRecentItemsRegistry.shared.search(query: query, limit: 15)
+            for project in matchingRecent {
+                let alreadyShown = results.contains {
+                    $0.projectName.caseInsensitiveCompare(project.name) == .orderedSame
+                }
+                if !alreadyShown {
+                    results.append(AppRecentItemsRegistry.shared.convertToWindowItem(project, index: results.count + 1))
+                }
+            }
+        }
+
+        self.windows = results
+        self.selectedIndex = 0
     }
 
     public func selectNext() {
@@ -173,10 +245,32 @@ public final class AppSwitcherManager: ObservableObject, KeyboardMonitorDelegate
         SwitcherWindowController.shared.hideWindow()
 
         if let win = targetWin {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) {
-                WindowManager.shared.activateWindowItem(win)
+            if let filePath = win.projectFilePath {
+                // Open Recent Project directly with appropriate app
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) {
+                    AppRecentItemsRegistry.shared.openPath(filePath, bundleIdentifier: win.bundleIdentifier)
+                }
+            } else {
+                // Activate existing window
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) {
+                    WindowManager.shared.activateWindowItem(win)
+                }
             }
         }
+    }
+
+    public func appendSearchCharacter(_ char: String) {
+        searchQuery += char
+    }
+
+    public func deleteSearchCharacter() {
+        if !searchQuery.isEmpty {
+            searchQuery.removeLast()
+        }
+    }
+
+    public func clearSearch() {
+        searchQuery = ""
     }
 
     public func cancelSwitching() {
@@ -312,7 +406,17 @@ public final class AppSwitcherManager: ObservableObject, KeyboardMonitorDelegate
 
     public func keyboardMonitorDidPressBackspace() {
         if isPresented {
-            selectPrevious()
+            if !searchQuery.isEmpty {
+                deleteSearchCharacter()
+            } else {
+                selectPrevious()
+            }
+        }
+    }
+
+    public func keyboardMonitorDidTypeCharacter(_ character: String) {
+        if isPresented {
+            appendSearchCharacter(character)
         }
     }
 

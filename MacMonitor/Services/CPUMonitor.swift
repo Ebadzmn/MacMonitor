@@ -53,6 +53,7 @@ public final class CPUMonitor: Sendable {
         
         var totalUsagePercentage: Double = 0.0
         let coreCount = Int(numCPUs)
+        var perCoreUsage: [Double] = Array(repeating: 0.0, count: coreCount)
         
         if let prevCpuInfo = state.prevCpuInfo {
             var totalUser: UInt32 = 0
@@ -68,10 +69,21 @@ public final class CPUMonitor: Sendable {
                 let idleDelta = cpuInfo[Int(baseOffset + CPU_STATE_IDLE)] - prevCpuInfo[Int(baseOffset + CPU_STATE_IDLE)]
                 let niceDelta = cpuInfo[Int(baseOffset + CPU_STATE_NICE)] - prevCpuInfo[Int(baseOffset + CPU_STATE_NICE)]
                 
-                totalUser += UInt32(max(0, userDelta))
-                totalSystem += UInt32(max(0, systemDelta))
-                totalIdle += UInt32(max(0, idleDelta))
-                totalNice += UInt32(max(0, niceDelta))
+                let coreUser = UInt32(max(0, userDelta))
+                let coreSystem = UInt32(max(0, systemDelta))
+                let coreIdle = UInt32(max(0, idleDelta))
+                let coreNice = UInt32(max(0, niceDelta))
+                
+                let coreTicks = Double(coreUser + coreSystem + coreIdle + coreNice)
+                if coreTicks > 0 {
+                    let coreUsed = Double(coreUser + coreSystem + coreNice)
+                    perCoreUsage[i] = min(max((coreUsed / coreTicks) * 100.0, 0.0), 100.0)
+                }
+                
+                totalUser += coreUser
+                totalSystem += coreSystem
+                totalIdle += coreIdle
+                totalNice += coreNice
             }
             
             let totalTicks = Double(totalUser + totalSystem + totalIdle + totalNice)
@@ -92,6 +104,6 @@ public final class CPUMonitor: Sendable {
         
         // Clamp result between 0% and 100%
         let clampedUsage = min(max(totalUsagePercentage, 0.0), 100.0)
-        return CPUStats(usagePercentage: clampedUsage, coreCount: coreCount)
+        return CPUStats(usagePercentage: clampedUsage, coreCount: coreCount, perCoreUsage: perCoreUsage)
     }
 }

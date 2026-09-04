@@ -93,8 +93,6 @@ public final class MenuBarController: NSObject {
 
     private func showContextMenu(button: NSStatusBarButton) {
         let menu = NSMenu()
-        menu.addItem(NSMenuItem(title: "Show App Switcher (⌥Tab)", action: #selector(triggerAppSwitcher), keyEquivalent: ""))
-        menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Quit MacMonitor", action: #selector(quitApp), keyEquivalent: "q"))
 
         for item in menu.items {
@@ -104,10 +102,6 @@ public final class MenuBarController: NSObject {
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)
         statusItem?.menu = nil
-    }
-
-    @objc private func triggerAppSwitcher() {
-        AppSwitcherManager.shared.startSwitching()
     }
 
     @objc private func quitApp() {
@@ -146,6 +140,9 @@ struct MenuBarLabelView: View {
             if viewModel.showCPUInMenuBar {
                 components.append(String(format: "C:%.0f%%", viewModel.stats.cpu.usagePercentage))
             }
+            if viewModel.showGPUInMenuBar {
+                components.append(String(format: "G:%.0f%%", viewModel.stats.gpu.usagePercentage))
+            }
             if viewModel.showRAMInMenuBar {
                 components.append(String(format: "R:%.0f%%", viewModel.stats.memory.usagePercentage))
             }
@@ -160,6 +157,9 @@ struct MenuBarLabelView: View {
         } else {
             if viewModel.showCPUInMenuBar {
                 components.append(String(format: "CPU %.0f%%", viewModel.stats.cpu.usagePercentage))
+            }
+            if viewModel.showGPUInMenuBar {
+                components.append(String(format: "GPU %.0f%%", viewModel.stats.gpu.usagePercentage))
             }
             if viewModel.showRAMInMenuBar {
                 components.append(String(format: "RAM %.0f%%", viewModel.stats.memory.usagePercentage))

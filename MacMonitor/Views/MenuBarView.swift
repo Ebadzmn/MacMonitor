@@ -5,12 +5,17 @@
 
 import SwiftUI
 
+public enum MenuBarScreen {
+    case overview
+    case processManager
+    case clipboardHistory
+    case cacheCleaner
+    case settings
+}
+
 public struct MenuBarView: View {
     @ObservedObject var viewModel: MonitorViewModel
-    @State private var showingSettings = false
-    @State private var showingProcessManager = false
-    @State private var showingClipboard = false
-    @State private var showingCacheCleaner = false
+    @State private var activeScreen: MenuBarScreen = .overview
     @State private var isHovering = false
     
     public init(viewModel: MonitorViewModel) {
@@ -18,27 +23,39 @@ public struct MenuBarView: View {
     }
     
     public var body: some View {
-        VStack(spacing: 0) {
-            headerSection
-            
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 10) {
-                    cpuCard
-                    memoryCard
-                    networkCard
-                    storageCard
-                    appSwitcherCard
-                    cacheCleanerCard
-                    clipboardCard
-                    systemInfoBar
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
+        ZStack(alignment: .top) {
+            switch activeScreen {
+            case .overview:
+                overviewView
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .transition(.asymmetric(insertion: .opacity, removal: .opacity))
+            case .processManager:
+                ProcessManagerView(viewModel: viewModel, onClose: {
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .overview }
+                })
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .trailing).combined(with: .opacity)))
+            case .clipboardHistory:
+                ClipboardHistoryView(clipboardMonitor: viewModel.clipboardMonitor, onClose: {
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .overview }
+                })
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .trailing).combined(with: .opacity)))
+            case .cacheCleaner:
+                CacheCleanerView(cacheCleaner: viewModel.cacheCleaner, onClose: {
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .overview }
+                })
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .trailing).combined(with: .opacity)))
+            case .settings:
+                SettingsView(viewModel: viewModel, onClose: {
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .overview }
+                })
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .trailing).combined(with: .opacity)))
             }
-            
-            footerSection
         }
-        .frame(width: 360, height: 620)
+        .frame(width: 360, height: 620, alignment: .top)
         .background(
             ZStack {
                 // Deep dark gradient background
@@ -63,6 +80,31 @@ public struct MenuBarView: View {
                 )
             }
         )
+    }
+    
+    // MARK: - Overview View
+    
+    private var overviewView: some View {
+        VStack(spacing: 0) {
+            headerSection
+            
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 10) {
+                    cpuCard
+                    gpuCard
+                    memoryCard
+                    networkCard
+                    storageCard
+                    cacheCleanerCard
+                    clipboardCard
+                    systemInfoBar
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+            }
+            
+            footerSection
+        }
     }
     
     // MARK: - Header
@@ -105,25 +147,19 @@ public struct MenuBarView: View {
             Spacer()
             
             HStack(spacing: 8) {
-                premiumHeaderButton(icon: "sparkles", action: { showingCacheCleaner.toggle() })
-                    .popover(isPresented: $showingCacheCleaner, arrowEdge: .top) {
-                        CacheCleanerView(cacheCleaner: viewModel.cacheCleaner)
-                            .frame(width: 340, height: 380)
-                    }
-                premiumHeaderButton(icon: "doc.on.clipboard.fill", action: { showingClipboard.toggle() })
-                    .popover(isPresented: $showingClipboard, arrowEdge: .top) {
-                        ClipboardHistoryView(clipboardMonitor: viewModel.clipboardMonitor)
-                            .frame(width: 340, height: 380)
-                    }
-                premiumHeaderButton(icon: "app.badge.checkmark.fill", action: { showingProcessManager.toggle() })
-                    .popover(isPresented: $showingProcessManager, arrowEdge: .top) {
-                        ProcessManagerView(viewModel: viewModel)
-                    }
+                premiumHeaderButton(icon: "sparkles", action: {
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .cacheCleaner }
+                })
+                premiumHeaderButton(icon: "doc.on.clipboard.fill", action: {
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .clipboardHistory }
+                })
+                premiumHeaderButton(icon: "app.badge.checkmark.fill", action: {
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .processManager }
+                })
                 premiumHeaderButton(icon: "arrow.clockwise", action: { viewModel.refreshNow() })
-                premiumHeaderButton(icon: "gearshape.fill", action: { showingSettings.toggle() })
-                    .popover(isPresented: $showingSettings, arrowEdge: .top) {
-                        SettingsView(viewModel: viewModel)
-                    }
+                premiumHeaderButton(icon: "gearshape.fill", action: {
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .settings }
+                })
             }
         }
         .padding(.horizontal, 16)
@@ -200,6 +236,63 @@ public struct MenuBarView: View {
         if usage > 85 { return [Color(red: 1.0, green: 0.4, blue: 0.3), Color(red: 1.0, green: 0.2, blue: 0.2)] }
         else if usage > 50 { return [Color(red: 1.0, green: 0.7, blue: 0.2), Color(red: 1.0, green: 0.5, blue: 0.2)] }
         else { return [Color(red: 0.3, green: 0.5, blue: 1.0), Color(red: 0.2, green: 0.8, blue: 0.9)] }
+    }
+    
+    // MARK: - GPU Card
+    
+    private var gpuCard: some View {
+        premiumCard(
+            title: "GPU",
+            iconName: "square.stack.3d.up.fill",
+            gradient: [Color(red: 0.75, green: 0.35, blue: 0.95), Color(red: 0.55, green: 0.25, blue: 0.95)],
+            mainMetric: String(format: "%.1f%%", viewModel.stats.gpu.usagePercentage),
+            subMetric: "\(viewModel.stats.gpu.name) · \(gpuStatusText)"
+        ) {
+            VStack(spacing: 8) {
+                GradientProgressBar(
+                    value: viewModel.stats.gpu.usagePercentage,
+                    colors: gpuProgressColors,
+                    height: 6
+                )
+                
+                CPUHistoryGraphView(
+                    history: viewModel.gpuHistory,
+                    lineColors: [Color(red: 0.85, green: 0.4, blue: 1.0), Color(red: 0.5, green: 0.3, blue: 1.0)],
+                    fillColors: [Color.purple.opacity(0.2), Color.purple.opacity(0.0)]
+                )
+                .frame(height: 32)
+                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                
+                if viewModel.stats.gpu.memoryUsedBytes > 0 {
+                    HStack {
+                        Text("VRAM in Use")
+                            .font(.system(size: 10))
+                            .foregroundColor(.white.opacity(0.5))
+                        
+                        Spacer()
+                        
+                        Text(viewModel.stats.gpu.formattedMemoryUsed)
+                            .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                            .foregroundColor(.white.opacity(0.85))
+                    }
+                    .padding(.top, 2)
+                }
+            }
+        }
+    }
+    
+    private var gpuStatusText: String {
+        let usage = viewModel.stats.gpu.usagePercentage
+        if usage > 85 { return "Heavy Load" }
+        else if usage > 50 { return "Moderate" }
+        else { return "Normal" }
+    }
+    
+    private var gpuProgressColors: [Color] {
+        let usage = viewModel.stats.gpu.usagePercentage
+        if usage > 85 { return [Color(red: 1.0, green: 0.4, blue: 0.3), Color(red: 1.0, green: 0.2, blue: 0.2)] }
+        else if usage > 50 { return [Color(red: 1.0, green: 0.7, blue: 0.2), Color(red: 1.0, green: 0.5, blue: 0.2)] }
+        else { return [Color(red: 0.85, green: 0.4, blue: 1.0), Color(red: 0.55, green: 0.25, blue: 0.95)] }
     }
     
     // MARK: - Memory Card
@@ -441,7 +534,7 @@ public struct MenuBarView: View {
                 Spacer()
                 
                 Button(action: {
-                    showingCacheCleaner.toggle()
+                    withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .cacheCleaner }
                 }) {
                     Text("Clean Junk")
                         .font(.system(size: 9, weight: .bold))
@@ -503,50 +596,7 @@ public struct MenuBarView: View {
         }
     }
     
-    // MARK: - App Switcher Card
-    
-    private var appSwitcherCard: some View {
-        premiumCard(
-            title: "App Switcher",
-            iconName: "rectangle.2.swap",
-            gradient: [Color(red: 0.2, green: 0.7, blue: 0.9), Color(red: 0.1, green: 0.4, blue: 0.8)],
-            mainMetric: "⌥Tab",
-            subMetric: "shortcut"
-        ) {
-            HStack(spacing: 8) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Press ⌥+Tab to switch apps")
-                        .font(.system(size: 10, weight: .medium))
-                        .foregroundColor(.white.opacity(0.85))
-                    Text("Instant native window switching")
-                        .font(.system(size: 8))
-                        .foregroundColor(.white.opacity(0.45))
-                }
-                
-                Spacer()
-                
-                Button(action: {
-                    AppSwitcherManager.shared.startSwitching()
-                }) {
-                    HStack(spacing: 3) {
-                        Image(systemName: "play.fill")
-                            .font(.system(size: 8))
-                        Text("Launch")
-                            .font(.system(size: 9, weight: .bold))
-                    }
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(
-                        LinearGradient(colors: [.blue, .cyan], startPoint: .leading, endPoint: .trailing)
-                    )
-                    .cornerRadius(5)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-    }
-    
+
     // MARK: - System Info Bar (Battery / Uptime)
     
     private var systemInfoBar: some View {

@@ -25,6 +25,7 @@ private enum ProcessSortOption: String, CaseIterable {
 public struct ProcessManagerView: View {
     @ObservedObject var viewModel: MonitorViewModel
     @Environment(\.dismiss) private var dismiss
+    public var onClose: (() -> Void)? = nil
     @State private var searchText: String = ""
     @State private var processToQuit: AppProcessInfo? = nil
     @State private var showQuitConfirmation: Bool = false
@@ -34,8 +35,9 @@ public struct ProcessManagerView: View {
     
     @State private var isAccessibilityGranted: Bool = ProcessMonitor.isAccessibilityGranted
     
-    public init(viewModel: MonitorViewModel) {
+    public init(viewModel: MonitorViewModel, onClose: (() -> Void)? = nil) {
         self.viewModel = viewModel
+        self.onClose = onClose
     }
     
     var filteredProcesses: [AppProcessInfo] {
@@ -98,7 +100,7 @@ public struct ProcessManagerView: View {
                     .transition(.opacity.combined(with: .scale(scale: 0.95)))
             }
         }
-        .frame(width: 380, height: 500)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(backgroundView)
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .onAppear {
@@ -204,7 +206,13 @@ public struct ProcessManagerView: View {
                 
                 Spacer()
                 
-                Button(action: { dismiss() }) {
+                Button(action: {
+                    if let onClose = onClose {
+                        onClose()
+                    } else {
+                        dismiss()
+                    }
+                }) {
                     ZStack {
                         Circle()
                             .fill(Color.white.opacity(0.06))

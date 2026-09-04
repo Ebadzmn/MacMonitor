@@ -17,6 +17,7 @@ public protocol KeyboardMonitorDelegate: AnyObject {
     func keyboardMonitorDidPressReturn()
     func keyboardMonitorDidPressSpace()
     func keyboardMonitorDidPressBackspace()
+    func keyboardMonitorDidTypeCharacter(_ character: String)
     func keyboardMonitorDidPressArrow(direction: KeyboardArrowDirection)
     func keyboardMonitorDidPressNumber(index: Int)
 }
@@ -216,15 +217,18 @@ public final class KeyboardMonitor {
                     return nil
 
                 default:
-                    // Number keys 1-9
-                    let numberMap: [Int64: Int] = [
-                        18: 0, 19: 1, 20: 2, 21: 3, 23: 4, 22: 5, 26: 6, 28: 7, 25: 8
-                    ]
-                    if let targetIdx = numberMap[keyCode] {
-                        DispatchQueue.main.async {
-                            self.delegate?.keyboardMonitorDidPressNumber(index: targetIdx)
+                    // Extract printable unicode characters to allow direct typing in search bar!
+                    var length: Int = 0
+                    var chars = [UniChar](repeating: 0, count: 4)
+                    event.keyboardGetUnicodeString(maxStringLength: 4, actualStringLength: &length, unicodeString: &chars)
+                    if length > 0 {
+                        let typedStr = String(utf16CodeUnits: chars, count: length)
+                        if let firstScalar = typedStr.unicodeScalars.first, !CharacterSet.controlCharacters.contains(firstScalar) {
+                            DispatchQueue.main.async {
+                                self.delegate?.keyboardMonitorDidTypeCharacter(typedStr)
+                            }
+                            return nil
                         }
-                        return nil
                     }
                 }
             }

@@ -24,6 +24,8 @@ public enum MenuBarDisplayStyle: String, CaseIterable, Identifiable {
 public final class MonitorViewModel: ObservableObject {
     @Published public private(set) var stats: SystemStats = SystemStats()
     @Published public private(set) var cpuHistory: [Double] = Array(repeating: 0.0, count: 20)
+    @Published public private(set) var gpuHistory: [Double] = Array(repeating: 0.0, count: 20)
+    @Published public private(set) var memoryHistory: [Double] = Array(repeating: 0.0, count: 20)
     @Published public private(set) var downloadHistory: [Double] = Array(repeating: 0.0, count: 20)
     @Published public private(set) var uploadHistory: [Double] = Array(repeating: 0.0, count: 20)
     @Published public private(set) var runningProcesses: [AppProcessInfo] = []
@@ -35,6 +37,7 @@ public final class MonitorViewModel: ObservableObject {
         }
     }
     @AppStorage("showCPUInMenuBar") public var showCPUInMenuBar: Bool = true
+    @AppStorage("showGPUInMenuBar") public var showGPUInMenuBar: Bool = false
     @AppStorage("showRAMInMenuBar") public var showRAMInMenuBar: Bool = true
     @AppStorage("showStorageInMenuBar") public var showStorageInMenuBar: Bool = false
     @AppStorage("showNetworkInMenuBar") public var showNetworkInMenuBar: Bool = true
@@ -49,6 +52,7 @@ public final class MonitorViewModel: ObservableObject {
     }
     
     private let cpuMonitor = CPUMonitor()
+    private let gpuMonitor = GPUMonitor()
     private let memoryMonitor = MemoryMonitor()
     private let storageMonitor = StorageMonitor()
     private let networkMonitor = NetworkMonitor()
@@ -119,6 +123,7 @@ public final class MonitorViewModel: ObservableObject {
     
     private func updateStats() {
         let cpuMon = self.cpuMonitor
+        let gpuMon = self.gpuMonitor
         let memMon = self.memoryMonitor
         let storMon = self.storageMonitor
         let netMon = self.networkMonitor
@@ -135,6 +140,7 @@ public final class MonitorViewModel: ObservableObject {
                 return name.lowercased().contains("screencapture")
             })
             let cpu = cpuMon.getCPUStats()
+            let gpu = gpuMon.getGPUStats()
             let memory = memMon.getMemoryStats()
             let storage = storMon.getStorageStats()
             let network = netMon.getNetworkStats()
@@ -145,6 +151,7 @@ public final class MonitorViewModel: ObservableObject {
             
             let newStats = SystemStats(
                 cpu: cpu,
+                gpu: gpu,
                 memory: memory,
                 storage: storage,
                 network: network,
@@ -161,6 +168,14 @@ public final class MonitorViewModel: ObservableObject {
                 self.cpuHistory.append(cpu.usagePercentage)
                 if self.cpuHistory.count > self.maxHistoryCount {
                     self.cpuHistory.removeFirst(self.cpuHistory.count - self.maxHistoryCount)
+                }
+                self.gpuHistory.append(gpu.usagePercentage)
+                if self.gpuHistory.count > self.maxHistoryCount {
+                    self.gpuHistory.removeFirst(self.gpuHistory.count - self.maxHistoryCount)
+                }
+                self.memoryHistory.append(memory.usagePercentage)
+                if self.memoryHistory.count > self.maxHistoryCount {
+                    self.memoryHistory.removeFirst(self.memoryHistory.count - self.maxHistoryCount)
                 }
                 // Track network speed history (in KB/s for graph scaling)
                 self.downloadHistory.append(network.downloadBytesPerSecond / 1024.0)

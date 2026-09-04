@@ -25,6 +25,7 @@ public struct WindowItem: Identifiable, Equatable, Hashable {
     public let axElement: AXUIElement?
     public let dockElement: AXUIElement?
     public let runningApplication: NSRunningApplication?
+    public let projectFilePath: String?
 
     public init(
         id: String,
@@ -42,7 +43,8 @@ public struct WindowItem: Identifiable, Equatable, Hashable {
         windowIndex: Int = 1,
         axElement: AXUIElement? = nil,
         dockElement: AXUIElement? = nil,
-        runningApplication: NSRunningApplication? = nil
+        runningApplication: NSRunningApplication? = nil,
+        projectFilePath: String? = nil
     ) {
         self.id = id
         self.windowID = windowID
@@ -60,6 +62,7 @@ public struct WindowItem: Identifiable, Equatable, Hashable {
         self.axElement = axElement
         self.dockElement = dockElement
         self.runningApplication = runningApplication
+        self.projectFilePath = projectFilePath
     }
 
     public static func == (lhs: WindowItem, rhs: WindowItem) -> Bool {

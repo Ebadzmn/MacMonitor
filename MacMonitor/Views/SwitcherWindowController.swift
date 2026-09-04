@@ -20,7 +20,7 @@ public final class SwitcherWindowController {
 
         if panel == nil {
             let initialRect = NSRect(x: 0, y: 0, width: 600, height: 220)
-            let newPanel = NSPanel(
+            let newPanel = SwitcherPanel(
                 contentRect: initialRect,
                 styleMask: [.borderless, .nonactivatingPanel],
                 backing: .buffered,
@@ -51,7 +51,7 @@ public final class SwitcherWindowController {
         panel.setFrame(frame, display: true)
         panel.ignoresMouseEvents = false
         panel.alphaValue = 0.0
-        panel.orderFrontRegardless()
+        panel.makeKeyAndOrderFront(nil)
 
         NSAnimationContext.runAnimationGroup { context in
             context.duration = 0.12
@@ -61,9 +61,8 @@ public final class SwitcherWindowController {
     }
 
     private func calculateFrame(for manager: AppSwitcherManager, on screen: NSScreen) -> NSRect {
-        let count = max(1, manager.windows.count)
-        let calculatedWidth = min(max(CGFloat(count) * 132 + 60, 480), screen.frame.width * 0.90)
-        let calculatedHeight: CGFloat = 214
+        let calculatedWidth: CGFloat = 620
+        let calculatedHeight: CGFloat = 420
         return ScreenManager.shared.centeredFrame(width: calculatedWidth, height: calculatedHeight, on: screen)
     }
 
@@ -78,5 +77,15 @@ public final class SwitcherWindowController {
         }, completionHandler: {
             panel.orderOut(nil)
         })
+    }
+}
+
+public final class SwitcherPanel: NSPanel {
+    public override var canBecomeKey: Bool {
+        return true
+    }
+
+    public override var canBecomeMain: Bool {
+        return true
     }
 }
