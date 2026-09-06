@@ -25,6 +25,31 @@ public struct CacheCleanerView: View {
                     .padding(.top, 8)
                     .padding(.bottom, 6)
                 
+                if let warning = cacheCleaner.runningAppWarning {
+                    HStack(spacing: 6) {
+                        Image(systemName: "info.circle.fill")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundColor(.orange)
+                        Text(warning)
+                            .font(.system(size: 10, weight: .medium))
+                            .foregroundColor(.white.opacity(0.85))
+                            .lineLimit(2)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                            .fill(Color.orange.opacity(0.12))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    .strokeBorder(Color.orange.opacity(0.25), lineWidth: 0.5)
+                            )
+                    )
+                    .padding(.horizontal, 14)
+                    .padding(.bottom, 4)
+                }
+                
                 categoriesHeaderBar
                     .padding(.horizontal, 14)
                     .padding(.vertical, 4)
@@ -67,7 +92,12 @@ public struct CacheCleanerView: View {
         .background(backgroundGradient)
         .onAppear {
             if !cacheCleaner.hasScanned && !cacheCleaner.isScanning && !cacheCleaner.isCleaning {
-                cacheCleaner.scanCache()
+                // Allow the 0.2s screen slide transition to finish before initiating active scan
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                    if !cacheCleaner.hasScanned && !cacheCleaner.isScanning && !cacheCleaner.isCleaning {
+                        cacheCleaner.scanCache()
+                    }
+                }
             }
         }
     }
@@ -788,9 +818,13 @@ struct CacheCategoryCard: View {
         case "user_caches": return .orange
         case "system_logs": return .blue
         case "xcode_deriveddata": return .purple
+        case "xcode_device_support": return Color(red: 0.6, green: 0.4, blue: 1.0)
+        case "simulator_cache": return .indigo
+        case "claude_vm_bundles": return Color(red: 0.9, green: 0.4, blue: 0.2)
+        case "android_studio_caches": return Color(red: 0.2, green: 0.8, blue: 0.4)
         case "browser_cache": return .cyan
         case "package_caches": return .green
-        case "simulator_cache": return .indigo
+        case "thumbnail_cache": return .pink
         default: return .orange
         }
     }
