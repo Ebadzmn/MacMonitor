@@ -188,6 +188,9 @@ public struct MenuBarView: View {
             Spacer()
             
             HStack(spacing: 8) {
+                premiumHeaderButton(icon: "note.text", action: {
+                    QuickNoteWindowController.shared.toggle()
+                })
                 premiumHeaderButton(icon: "sparkles", action: {
                     withAnimation(.easeInOut(duration: 0.2)) { activeScreen = .cacheCleaner }
                 })

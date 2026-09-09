@@ -11,6 +11,7 @@ public final class GlobalHotkeyManager {
 
     private var hotKeyRefTab: EventHotKeyRef?
     private var hotKeyRefShiftTab: EventHotKeyRef?
+    private var hotKeyRefQuickNote: EventHotKeyRef?
     private var eventHandler: EventHandlerRef?
 
     private init() {}
@@ -37,7 +38,11 @@ public final class GlobalHotkeyManager {
 
                 if status == noErr {
                     DispatchQueue.main.async {
-                        AltTabSearchManager.shared.toggle()
+                        if hotKeyID.id == 3 {
+                            QuickNoteWindowController.shared.toggle()
+                        } else {
+                            AltTabSearchManager.shared.toggle()
+                        }
                     }
                 }
                 return noErr
@@ -78,6 +83,19 @@ public final class GlobalHotkeyManager {
             0,
             &hotKeyRefShiftTab
         )
+
+        // Register Option + N (Hotkey ID: 3) for Quick Notes
+        let nKeyCode = UInt32(kVK_ANSI_N) // 45
+        var hotKeyIDQuickNote = EventHotKeyID(signature: OSType(1003), id: 3)
+
+        let _ = RegisterEventHotKey(
+            nKeyCode,
+            optionModifier,
+            hotKeyIDQuickNote,
+            GetEventDispatcherTarget(),
+            0,
+            &hotKeyRefQuickNote
+        )
     }
 
     public func unregisterHotkeys() {
@@ -88,6 +106,10 @@ public final class GlobalHotkeyManager {
         if let ref = hotKeyRefShiftTab {
             UnregisterEventHotKey(ref)
             hotKeyRefShiftTab = nil
+        }
+        if let ref = hotKeyRefQuickNote {
+            UnregisterEventHotKey(ref)
+            hotKeyRefQuickNote = nil
         }
         if let handler = eventHandler {
             RemoveEventHandler(handler)
